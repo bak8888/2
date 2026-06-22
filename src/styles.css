@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+
+:root { color: #f6dfc7; background: #060303; font-family: 'Gowun Batang', serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; overflow-x: hidden; background: radial-gradient(circle at 50% 0%, #35100f, #050202 55%); }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .15; background-image: linear-gradient(transparent 50%, rgba(255,0,0,.08) 51%), radial-gradient(#fff 1px, transparent 1px); background-size: 100% 4px, 34px 34px; animation: noise 1.2s steps(2) infinite; }
+button, input, select { font: inherit; }
+.screen { min-height: 100vh; padding: 28px 18px; display: grid; place-items: center; position: relative; overflow: hidden; }
+.fade-in { animation: fadeIn .7s ease both; }
+.paper-card, .result-card { width: min(100%, 720px); padding: 28px 20px; background: linear-gradient(135deg, rgba(58,30,20,.9), rgba(14,8,8,.96)), repeating-linear-gradient(90deg, rgba(255,220,160,.05) 0 2px, transparent 2px 8px); border: 1px solid rgba(194,31,31,.45); box-shadow: 0 0 48px rgba(172,0,0,.28), inset 0 0 40px rgba(0,0,0,.65); }
+.ritual-border { position: relative; }
+.ritual-border::after { content: '符  厄  禁  煞'; position: absolute; inset: 10px; border: 1px dashed rgba(232,36,36,.28); pointer-events: none; color: rgba(232,36,36,.2); letter-spacing: 12px; padding: 6px; }
+.eyebrow { color: #ff3434; letter-spacing: .25em; margin: 0 0 8px; font-weight: 700; }
+h1 { margin: 0 0 14px; font-size: clamp(2.4rem, 14vw, 5rem); color: #fff0dd; text-shadow: 0 0 18px #b00000; line-height: 1; }
+h2 { color: #ff5d4e; margin: 28px 0 10px; }
+.lead { color: #d5bba0; line-height: 1.7; }
+.intro-form { display: grid; gap: 14px; margin-top: 24px; }
+label { display: grid; gap: 7px; color: #f3d5b8; }
+input, select { min-height: 48px; border: 1px solid #692020; border-radius: 4px; background: #120909; color: #ffe6c9; padding: 0 14px; outline: none; }
+input:focus, select:focus { border-color: #ff3333; box-shadow: 0 0 0 3px rgba(255,0,0,.18); }
+button { min-height: 52px; border: 0; border-radius: 999px; color: #fff3e4; background: linear-gradient(90deg, #630000, #d01616, #5b0000); box-shadow: 0 0 26px rgba(238, 0, 0, .45); cursor: pointer; font-weight: 700; }
+.error { color: #ff6868; margin: 0; }
+.loading { background: radial-gradient(circle at center, #320909, #030101 70%); text-align: center; }
+.shaman { width: 170px; height: 245px; position: relative; filter: drop-shadow(0 0 30px #9c0000); animation: sway 2.5s ease-in-out infinite; }
+.hat { position: absolute; left: 35px; top: 0; border-left: 50px solid transparent; border-right: 50px solid transparent; border-bottom: 72px solid #0b0505; }
+.head { position: absolute; left: 58px; top: 58px; width: 54px; height: 60px; border-radius: 50%; background: #140808; border: 2px solid #9b1616; }
+.body { position: absolute; left: 31px; top: 110px; width: 108px; height: 125px; border-radius: 50% 50% 12px 12px; background: linear-gradient(#171010, #050202); border: 1px solid #401111; }
+.hands { position: absolute; left: 48px; top: 128px; width: 74px; height: 24px; border-radius: 50%; border-top: 6px solid #c21b1b; }
+.candles { display: flex; gap: 28px; margin-top: 12px; }
+.candles span { width: 18px; height: 58px; background: #e8d5aa; position: relative; box-shadow: inset 0 -18px 0 #6d1111; }
+.candles span::before { content:''; position:absolute; left: 3px; top: -24px; width: 12px; height: 28px; border-radius: 50% 50% 45% 45%; background: #ff3a16; box-shadow: 0 0 24px #ff1a00; animation: flame .18s infinite alternate; }
+.talisman { position: absolute; background: #c49a45; color: #8c0000; padding: 18px 10px; font-size: 1.4rem; box-shadow: 0 0 20px #4d0000; animation: float 4s ease-in-out infinite; }
+.t1 { left: 10%; top: 15%; } .t2 { right: 12%; top: 25%; animation-delay: -1s; } .t3 { left: 18%; bottom: 18%; animation-delay: -2s; }
+.smoke { position: absolute; bottom: 12%; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(rgba(190,0,0,.22), transparent 65%); filter: blur(14px); animation: smoke 5s linear infinite; }
+.s2 { animation-delay: -2s; left: 15%; } .s3 { animation-delay: -3.5s; right: 10%; }
+.glitch-text { color: #ff2c2c; font-size: 1.25rem; text-shadow: 2px 0 #00ffff, -2px 0 #ff00ff; animation: glitch .8s infinite; }
+.jumpscare { background: #000; animation: blink 1s steps(2) both; }
+.mask-face { width: 170px; height: 230px; border-radius: 48% 48% 42% 42%; background: #e8d6bc; position: relative; box-shadow: 0 0 80px #f00; animation: zoomFace 1.05s cubic-bezier(.1,.9,.2,1) both; }
+.eye { position: absolute; top: 78px; width: 28px; height: 12px; background: #680000; box-shadow: 0 0 16px #f00; } .left { left: 42px; } .right { right: 42px; }
+.mouth { position: absolute; left: 65px; bottom: 52px; width: 40px; height: 58px; border-radius: 50%; background: #190000; }
+.warning { position: absolute; bottom: 18%; font-size: 1.7rem; }
+.result { align-items: start; }
+.result-card { animation: cardRise .9s ease both; }
+.result p { line-height: 1.8; }
+.detail-grid { display: grid; gap: 10px; }
+.detail-grid span, .taboo-list li { background: rgba(0,0,0,.32); border-left: 3px solid #a91515; padding: 12px; }
+.taboo-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.taboo-list li { display: grid; gap: 4px; }
+.taboo-list strong, .absolute, .last-line { color: #ff4b42; }
+.last-line { margin: 28px 0; font-size: 1.35rem; text-align: center; text-shadow: 0 0 18px #f00; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes noise { to { transform: translate(2px, -2px); } }
+@keyframes sway { 50% { transform: rotate(-2deg) translateY(6px); } }
+@keyframes flame { to { transform: skewX(8deg) scaleY(1.16); } }
+@keyframes float { 50% { transform: translateY(-28px) rotate(5deg); } }
+@keyframes smoke { from { transform: translateY(60px) scale(.7); opacity: 0; } 45% { opacity: 1; } to { transform: translateY(-180px) scale(1.4); opacity: 0; } }
+@keyframes glitch { 30% { transform: translateX(2px); } 35% { transform: translateX(-3px); } 40% { transform: none; } }
+@keyframes blink { 0%, 30%, 70% { filter: brightness(.15); } 15%, 50%, 100% { filter: brightness(1.4); } }
+@keyframes zoomFace { from { transform: scale(.2); opacity: 0; } 70% { transform: scale(2.8); } to { transform: scale(3.4); } }
+@keyframes cardRise { from { opacity: 0; transform: translateY(30px); } }
+@media (min-width: 720px) { .paper-card, .result-card { padding: 42px; } .intro-form { grid-template-columns: 1fr 1fr; } .intro-form label:first-child, .intro-form button, .error { grid-column: 1 / -1; } .detail-grid { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
